@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard ATM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1 style="text-align: center;">{{ bank.name }} - DB</h1>
+    <p style="text-align: center;">Halo, {{ account.account_number }} | Saldo: Rp{{ account.balance }}</p>
+
+    <!-- Tombol titik tiga -->
+    <div class="menu-button" onclick="toggleMenu()">⋮</div>
+
+    <!-- Menu dropdown -->
+    <div id="menu" class="menu hidden">
+        <button onclick="showFrame('deposit')">Setor Tunai</button>
+        <button onclick="showFrame('withdraw')">Tarik Tunai</button>
+        <button onclick="showFrame('transfer')">Transfer</button>
+        <button onclick="showFrame('history')">Riwayat</button>
+        <button onclick="showFrame('technician')">Teknisi</button>
+        <a class="logout-button" href="/logout">Logout</a>
+    </div>
+
+    <!-- Semua frame -->
+    <div id="frame-deposit" class="frame active">
+        <form method="post" action="/action">
+            <h3>Setor Tunai</h3>
+            <input type="hidden" name="action" value="deposit">
+            <input type="number" name="amount" placeholder="Jumlah" required>
+            <button type="submit">Setor</button>
+        </form>
+    </div>
+
+    <div id="frame-withdraw" class="frame">
+        <form method="post" action="/action">
+            <h3>Tarik Tunai</h3>
+            <input type="hidden" name="action" value="withdraw">
+            <input type="number" name="amount" placeholder="Jumlah" required>
+            <button type="submit">Tarik</button>
+        </form>
+    </div>
+
+    <div id="frame-transfer" class="frame">
+        <form method="post" action="/action">
+            <h3>Transfer</h3>
+            <input type="hidden" name="action" value="transfer">
+            <input type="text" name="recipient" placeholder="Akun Penerima" required>
+            <input type="number" name="amount" placeholder="Jumlah" required>
+            <button type="submit">Transfer</button>
+        </form>
+    </div>
+
+    <div id="frame-history" class="frame">
+        <h3>Riwayat Transaksi</h3>
+        {% if account.transactions %}
+            <ul class="mutasi-list">
+                {% for tx in account.transactions %}
+                    <li>{{ tx }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Tidak ada transaksi.</p>
+        {% endif %}
+    </div>
+
+    <div id="frame-technician" class="frame">
+        <h3>Teknisi Bertugas</h3>
+        <p>ID: {{ technician.id }}</p>
+        <p>Nama: {{ technician.name }}</p>
+        <p>No. Telp: {{ technician.phone }}</p>
+        <p>Status: {{ technician_status }}</p>
+    </div>
+
+    <!-- Script interaktif -->
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function showFrame(name) {
+            document.querySelectorAll('.frame').forEach(f => f.classList.remove('active'));
+            document.getElementById('frame-' + name).classList.add('active');
+            toggleMenu();
+        }
+    </script>
+</body>
+
+</html>

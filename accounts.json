@@ -1,0 +1,30 @@
+[
+    {
+        "account_number": "1",
+        "pin": "11111",
+        "balance": 6200.0,
+        "transactions": [
+            "Tarik: -Rp5000.0",
+            "Setor: +Rp1000.0",
+            "Transfer dari 2: +Rp200.0"
+        ]
+    },
+    {
+        "account_number": "2",
+        "pin": "2",
+        "balance": 14800.0,
+        "transactions": [
+            "Transfer ke 1: -Rp200.0",
+            "Transfer dari gus: +Rp5000.0"
+        ]
+    },
+    {
+        "account_number": "gus",
+        "pin": "1",
+        "balance": 95000.0,
+        "transactions": [
+            "Setor: +Rp100000.0",
+            "Transfer ke 2: -Rp5000.0"
+        ]
+    }
+]
